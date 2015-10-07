@@ -1,4 +1,4 @@
-# Invenio status
+# Invenio Status
 This page is a dashboard on the current build status from Travis and Coveralls of all the modules INSPIRE is using.
 
 | Package | Build Status | Coverage |
