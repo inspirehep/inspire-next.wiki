@@ -1,64 +1,36 @@
 # Invenio Status
 This page is a dashboard on the current build status from Travis and Coveralls of all the modules INSPIRE is using.
 
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
-
-"""Utility script to build the Invenio Status Dashboard."""
-
-from __future__ import print_function
-
-import sys
-
-
-PACKAGE_TPL = '[{repo}](https://github.com/{org}/{repo})'
-
-BUILD_STATUS_TPL = (
-    '[![Build Status](https://travis-ci.org/{org}/{repo}.svg?branch=master)]'
-    '(https://travis-ci.org/{org}/{repo})'
-)
-
-COVERAGE_TPL = (
-    '[![Coverage Status](https://coveralls.io/repos/{org}/{repo}/badge.svg?'
-    'branch=master&service=github)](https://coveralls.io/github/{org}/{repo}?'
-    'branch=master)'
-)
-
-TABLE_LINE_TPL = '| {package} | {build_status} | {coverage} |'
-
-
-def format_table_line(repo, org='inveniosoftware'):
-    """Format a single line of the table."""
-    package = PACKAGE_TPL.format(org=org, repo=repo)
-    build_status = BUILD_STATUS_TPL.format(org=org, repo=repo)
-    coverage = COVERAGE_TPL.format(org=org, repo=repo)
-
-    print(
-        TABLE_LINE_TPL.format(
-            package=package,
-            build_status=build_status,
-            coverage=coverage
-        )
-    )
-
-
-if __name__ == '__main__':
-    if len(sys.argv) != 2:
-        print(
-            'Usage: $ python {script} file'.format(
-                script=sys.argv[0]
-            ), file=sys.stderr
-        )
-        sys.exit()
-
-    print('| Package | Build Status | Coverage |')
-    print('| ------- | ------------ | -------- |')
-    with open(sys.argv[1], 'r') as input_file:
-        for line in input_file:
-            format_table_line(line.strip())
-
-| [invenio-testing](https://github.com/inveniosoftware/invenio-testing) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-testing.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-testing) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-testing/badge.svg?branch=master&service=github)](https://coveralls.io/githubinveniosoftware/invenio-testing?branch=master) |
-| [invenio-upgrader](https://github.com/inveniosoftware/invenio-upgrader) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-upgrader.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-upgrader) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-upgrader/badge.svg?branch=master&service=github)](https://coveralls.io/githubinveniosoftware/invenio-upgrader?branch=master) |
-| [invenio-utils](https://github.com/inveniosoftware/invenio-utils) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-utils.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-utils) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-utils/badge.svg?branch=master&service=github)](https://coveralls.io/githubinveniosoftware/invenio-utils?branch=master) |
-| [invenio-webhooks](https://github.com/inveniosoftware/invenio-webhooks) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-webhooks.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-webhooks) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-webhooks/badge.svg?branch=master&service=github)](https://coveralls.io/githubinveniosoftware/invenio-webhooks?branch=master) |
-| [invenio-workflows](https://github.com/inveniosoftware/invenio-workflows) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-workflows.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-workflows) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-workflows/badge.svg?branch=master&service=github)](https://coveralls.io/githubinveniosoftware/invenio-workflows?branch=master) |
+| Package | Build Status | Coverage |
+| ------- | ------------ | -------- |
+| [invenio](https://github.com/inveniosoftware/invenio) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio?branch=master) |
+| [invenio-access](https://github.com/inveniosoftware/invenio-access) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-access.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-access) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-access/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-access?branch=master) |
+| [invenio-accounts](https://github.com/inveniosoftware/invenio-accounts) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-accounts.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-accounts) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-accounts/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-accounts?branch=master) |
+| [invenio-authorities](https://github.com/inveniosoftware/invenio-authorities) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-authorities.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-authorities) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-authorities/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-authorities?branch=master) |
+| [invenio-base](https://github.com/inveniosoftware/invenio-base) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-base.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-base) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-base/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-base?branch=master) |
+| [invenio-celery](https://github.com/inveniosoftware/invenio-celery) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-celery.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-celery) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-celery/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-celery?branch=master) |
+| [invenio-checker](https://github.com/inveniosoftware/invenio-checker) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-checker.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-checker) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-checker/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-checker?branch=master) |
+| [invenio-classifier](https://github.com/inveniosoftware/invenio-classifier) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-classifier.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-classifier) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-classifier/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-classifier?branch=master) |
+| [invenio-client](https://github.com/inveniosoftware/invenio-client) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-client.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-client) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-client/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-client?branch=master) |
+| [invenio-collections](https://github.com/inveniosoftware/invenio-collections) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-collections.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-collections) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-collections/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-collections?branch=master) |
+| [invenio-deposit](https://github.com/inveniosoftware/invenio-deposit) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-deposit.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-deposit) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-deposit/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-deposit?branch=master) |
+| [invenio-documents](https://github.com/inveniosoftware/invenio-documents) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-documents.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-documents) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-documents/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-documents?branch=master) |
+| [invenio-ext](https://github.com/inveniosoftware/invenio-ext) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-ext.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-ext) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-ext/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-ext?branch=master) |
+| [invenio-formatter](https://github.com/inveniosoftware/invenio-formatter) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-formatter.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-formatter) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-formatter/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-formatter?branch=master) |
+| [invenio-jsonref](https://github.com/inveniosoftware/invenio-jsonref) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-jsonref.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-jsonref) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-jsonref/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-jsonref?branch=master) |
+| [invenio-jsonschemas](https://github.com/inveniosoftware/invenio-jsonschemas) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-jsonschemas.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-jsonschemas) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-jsonschemas/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-jsonschemas?branch=master) |
+| [invenio-knowledge](https://github.com/inveniosoftware/invenio-knowledge) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-knowledge.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-knowledge) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-knowledge/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-knowledge?branch=master) |
+| [invenio-oaiharvester](https://github.com/inveniosoftware/invenio-oaiharvester) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-oaiharvester.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-oaiharvester) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-oaiharvester/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-oaiharvester?branch=master) |
+| [invenio-oairepository](https://github.com/inveniosoftware/invenio-oairepository) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-oairepository.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-oairepository) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-oairepository/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-oairepository?branch=master) |
+| [invenio-oauth2server](https://github.com/inveniosoftware/invenio-oauth2server) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-oauth2server.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-oauth2server) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-oauth2server/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-oauth2server?branch=master) |
+| [invenio-oauthclient](https://github.com/inveniosoftware/invenio-oauthclient) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-oauthclient.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-oauthclient) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-oauthclient/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-oauthclient?branch=master) |
+| [invenio-pidstore](https://github.com/inveniosoftware/invenio-pidstore) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-pidstore.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-pidstore) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-pidstore/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-pidstore?branch=master) |
+| [invenio-query-parser](https://github.com/inveniosoftware/invenio-query-parser) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-query-parser.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-query-parser) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-query-parser/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-query-parser?branch=master) |
+| [invenio-records](https://github.com/inveniosoftware/invenio-records) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-records.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-records) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-records/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-records?branch=master) |
+| [invenio-search](https://github.com/inveniosoftware/invenio-search) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-search.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-search) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-search/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-search?branch=master) |
+| [invenio-sequencegenerator](https://github.com/inveniosoftware/invenio-sequencegenerator) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-sequencegenerator.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-sequencegenerator) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-sequencegenerator/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-sequencegenerator?branch=master) |
+| [invenio-testing](https://github.com/inveniosoftware/invenio-testing) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-testing.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-testing) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-testing/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-testing?branch=master) |
+| [invenio-upgrader](https://github.com/inveniosoftware/invenio-upgrader) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-upgrader.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-upgrader) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-upgrader/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-upgrader?branch=master) |
+| [invenio-utils](https://github.com/inveniosoftware/invenio-utils) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-utils.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-utils) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-utils/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-utils?branch=master) |
+| [invenio-webhooks](https://github.com/inveniosoftware/invenio-webhooks) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-webhooks.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-webhooks) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-webhooks/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-webhooks?branch=master) |
+| [invenio-workflows](https://github.com/inveniosoftware/invenio-workflows) | [![Build Status](https://travis-ci.org/inveniosoftware/invenio-workflows.svg?branch=master)](https://travis-ci.org/inveniosoftware/invenio-workflows) | [![Coverage Status](https://coveralls.io/repos/inveniosoftware/invenio-workflows/badge.svg?branch=master&service=github)](https://coveralls.io/github/inveniosoftware/invenio-workflows?branch=master) |
