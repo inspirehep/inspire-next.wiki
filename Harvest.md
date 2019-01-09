@@ -36,7 +36,7 @@ We harvest many collections from ``arXiv`` but someone can harvest a single pape
 
 ### Harvest by collection
 
-```shell=
+```bash
 $ ssh inspire-prod-crawler1
 $ inspirehep crawler schedule arXiv article --kwarg 'from_date=2018-12-06' --kwarg 'until_date=2018-12-07' --kwarg 'sets=cs,econ,eess,math,physics,physics:astro-ph,physics:cond-mat,physics:gr-qc,physics:hep-ex,physics:hep-lat,physics:hep-ph,physics:hep-th,physics:math-ph,physics:nlin,physics:nucl-ex,physics:nucl-th,physics:physics,physics:quant-ph,q-bio,q-fin,stat
 ```
@@ -45,13 +45,13 @@ $ inspirehep crawler schedule arXiv article --kwarg 'from_date=2018-12-06' --kwa
 
 This command will trigger a harvest, you can always check the tasks in the queue (rabbitmq) with the following command:
 
-```shell
+```bash
 $ ssh inspire-prod-broker1
 $ rabbitmqctl -p inspire list_queues | grep harvests
 ```
 
 ### Harvest a single paper
 
-```shell
+```bash
 $ inspirehep crawler schedule arXiv_single article --kwarg 'identifier=oai:arXiv.org:1604.05726'
 ```
