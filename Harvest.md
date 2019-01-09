@@ -4,11 +4,11 @@ There is a ``celerybeat`` running every day at:
 
 [more datails](https://gitlab.cern.ch/ai/it-puppet-hostgroup-inspire/blob/qa/code/templates/inspire/invenio.production_inv3.cfg#L149-153).
 
-## How to check harvest?
+# How to check harvest?
 
 The easiest way to check harvest is by accessing [https://inspire-prod-grafana.web.cern.ch](https://inspire-prod-grafana.web.cern.ch/d/zNOxtuFmz/crawling?orgId=1). There is also an alert from ``grafana`` which sends a message on [Zulip](http://inspirehep.zulipchat.com) at ``ops/harvest`` topic.
 
-## How to harvest?
+# How to harvest?
 
 We harvest many collections from ``arXiv`` but someone can harvest a single paper as well. The collections that are related to INSPIRE are the following:
 
@@ -34,7 +34,7 @@ We harvest many collections from ``arXiv`` but someone can harvest a single pape
 * q-fin
 * stat
 
-### Harvest by collection
+## Harvest by collection
 
 ```bash
 $ ssh inspire-prod-crawler1
@@ -50,7 +50,7 @@ $ ssh inspire-prod-broker1
 $ rabbitmqctl -p inspire list_queues | grep harvests
 ```
 
-### Harvest a single paper
+## Harvest a single paper
 
 ```bash
 $ inspirehep crawler schedule arXiv_single article --kwarg 'identifier=oai:arXiv.org:1604.05726'
