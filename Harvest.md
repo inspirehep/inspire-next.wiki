@@ -45,13 +45,13 @@ $ inspirehep crawler schedule arXiv article --kwarg 'from_date=2018-12-06' --kwa
 
 This command will trigger a harvest, you can always check the tasks in the queue (rabbitmq) with the following command:
 
-```shell=
+```shell
 $ ssh inspire-prod-broker1
 $ rabbitmqctl -p inspire list_queues | grep harvests
 ```
 
 ### Harvest a single paper
 
-```shell=
+```shell
 $ inspirehep crawler schedule arXiv_single article --kwarg 'identifier=oai:arXiv.org:1604.05726'
 ```
