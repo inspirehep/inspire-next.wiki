@@ -56,7 +56,7 @@ $ rabbitmqctl -p inspire list_queues | grep harvests
 $ inspirehep crawler schedule arXiv_single article --kwarg 'identifier=oai:arXiv.org:1604.05726'
 ```
 
-You can logs about the harvest by running:
+You can check the logs by running:
 
 ```bash
 $ inspirehep crawler job list
